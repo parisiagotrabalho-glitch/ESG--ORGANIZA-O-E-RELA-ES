@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O custo humano do crescimento</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#0b0f10;--ink:#f6f1ea;--mute:#9fb0ad;--teal:#2ee6c5;--pet:#127a73;--terra:#e2704a;--line:rgba(46,230,197,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f10;--ink:#f6f1ea}}
+:root[data-theme="dark"]{--bg:#0b0f10;--ink:#f6f1ea}
+html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#st{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;background:var(--bg);overflow:hidden}
+.sl{position:absolute;inset:0;padding:96px 130px 110px;display:none;flex-direction:column;justify-content:center;gap:34px;
+background:radial-gradient(900px 600px at 95% 0%,rgba(18,122,115,.45),transparent 70%),radial-gradient(700px 500px at 0% 100%,rgba(226,112,74,.22),transparent 70%),
+linear-gradient(rgba(46,230,197,.05) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,rgba(46,230,197,.05) 1px,transparent 1px) 0 0/80px 80px,var(--bg)}
+.sl.on{display:flex;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sl::before,.sl::after{content:"";position:absolute;width:70px;height:70px;border:2px solid var(--teal);opacity:.7}
+.sl::before{top:40px;left:40px;border-right:0;border-bottom:0}.sl::after{bottom:40px;right:40px;border-left:0;border-top:0}
+.k{font:600 22px/1 Manrope,sans-serif;letter-spacing:.28em;color:var(--teal);text-transform:uppercase}
+.k b{color:var(--terra)}
+h1{font:800 78px/1.06 Manrope,sans-serif;margin:0;max-width:1560px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--teal)}
+.cv h1{font-size:132px;line-height:1}
+.sub{font:600 44px/1.25 Manrope,sans-serif;color:var(--teal);max-width:1300px}
+.q{font-size:32px;line-height:1.45;color:var(--mute);max-width:1250px;border-left:4px solid var(--terra);padding-left:28px}
+.nm{font:600 24px Manrope,sans-serif;letter-spacing:.08em;color:var(--mute)}
+.n{font-size:32px;line-height:1.5;color:var(--ink);opacity:.88;max-width:1500px}
+.f{position:absolute;left:130px;bottom:46px;font-size:21px;color:var(--mute);max-width:1300px}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:16px;font:600 38px/1.25 Manrope,sans-serif}
+li{padding-left:44px;position:relative}
+li::before{content:"";position:absolute;left:0;top:.42em;width:20px;height:20px;background:var(--terra);clip-path:polygon(0 0,100% 50%,0 100%)}
+.g{display:grid;gap:26px}
+.c{border:1px solid var(--line);background:rgba(18,122,115,.12);padding:30px 32px;position:relative;backdrop-filter:blur(2px)}
+.c::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--teal),transparent)}
+.c h3{margin:0 0 10px;font:800 34px/1.15 Manrope,sans-serif;color:var(--teal)}
+.c p{margin:0;font-size:27px;line-height:1.4;opacity:.9}
+.ar .c:not(:last-child)::after{content:"→";position:absolute;right:-26px;top:38%;font-size:40px;color:var(--terra);z-index:2}
+.st{display:flex;gap:80px;flex-wrap:wrap}
+.big{font:800 190px/1 Manrope,sans-serif;background:linear-gradient(120deg,var(--terra),#ffb08a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(226,112,74,.3)}
+.sl2{font-size:32px;max-width:640px;line-height:1.35;margin-top:6px}
+.bar{display:grid;grid-template-columns:260px 1fr 190px;align-items:center;gap:22px;font:600 28px Manrope,sans-serif}
+.bar i{display:block;height:34px;background:linear-gradient(90deg,var(--pet),var(--teal));box-shadow:0 0 20px rgba(46,230,197,.4)}
+.bar.h i{background:linear-gradient(90deg,#a4482a,var(--terra))}
+.row{display:flex;gap:70px;align-items:center}
+table{border-collapse:collapse;font-size:30px;width:100%;max-width:1500px}
+th{font:800 24px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);text-align:left;padding:14px 20px;border-bottom:2px solid var(--teal)}
+td{padding:14px 20px;border-bottom:1px solid var(--line)}td:first-child{color:var(--terra);font-weight:600}
+#hud{position:absolute;right:130px;bottom:40px;display:flex;gap:18px;align-items:center;font:600 22px Manrope;color:var(--mute);z-index:5}
+#hud button{background:none;border:1px solid var(--line);color:var(--teal);width:54px;height:54px;font-size:26px;cursor:pointer}
+#pb{position:absolute;left:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--teal),var(--terra));transition:width .3s}
+</style></head><body>
+<div id="st"><div id="hud"><button id="pv" aria-label="Anterior">←</button><span id="ct"></span><button id="nx" aria-label="Próximo">→</button></div><div id="pb"></div></div>
+<script>
+const NM="Caio Dantas · Gabriel Azevedo · Iago Paris · Guilherme Paixão · Gustavo Sarkis";
+const S=[
+{t:"cv",h:"O custo humano <em>do crescimento</em>",sub:"Trabalho decente, sustentabilidade e ESG nas relações de trabalho",q:"Até que ponto o sucesso de uma organização pode ser considerado sustentável quando os custos são transferidos para quem trabalha?"},
+{t:"qt",h:"Uma empresa pode crescer enquanto a qualidade de vida de seus trabalhadores <em>diminui?</em>",n:"Faturamento, produtividade e participação de mercado medem crescimento. Mas revelam o que acontece com quem produz o resultado? Para a plateia: quantas características de uma “empresa de sucesso” estão ligadas às condições de trabalho?"},
+{t:"li",h:"Nem todo crescimento é <em>desenvolvimento</em>",i:["Jornadas intensificadas","Menos investimento em proteção","Desigualdades ampliadas","Riscos transferidos a trabalhadores e fornecedores"],n:"O problema não está no crescimento econômico, mas em como seus benefícios e custos são distribuídos."},
+{t:"st",h:"Ter um trabalho não significa, necessariamente, viver com <em>dignidade</em>",s:[["284 mi","de trabalhadores em pobreza extrema em 2025, com menos de US$ 3 por dia"],["2,1 bi","de trabalhadores projetados em ocupações informais no mundo em 2026"]],n:"Ocupação não garante renda suficiente, proteção social ou segurança.",f:"Fonte: OIT, Employment and Social Trends 2026"},
+{t:"bs",h:"A informalidade ainda faz parte da vida de milhões de brasileiros",big:"38,1%",bl:"taxa anual de informalidade no Brasil em 2025",b:[["Informais",38.1,"38,1%"],["Demais ocupados",61.9,"61,9%"]],n:"Vai além da carteira: previdência, segurança, estabilidade de renda e proteção trabalhista.",f:"Fonte: IBGE, PNAD Contínua, resultados anuais de 2025"},
+{t:"qt",h:"Trabalho decente <em>não é apenas</em> ter um emprego.",n:"Para a OIT: oportunidades de trabalho produtivo, renda justa, segurança, proteção social, igualdade de oportunidades e liberdade para participar das decisões que afetam a vida profissional.",f:"Fonte: OIT, Decent Work and the 2030 Agenda"},
+{t:"gr",h:"Quatro pilares sustentam o trabalho decente",c:[["01 Emprego de qualidade","Oportunidades produtivas, remuneração adequada e condições dignas."],["02 Direitos no trabalho","Liberdade, igualdade, não discriminação e proteção contra exploração."],["03 Proteção social","Segurança diante de doenças, acidentes, desemprego e vulnerabilidades."],["04 Diálogo social","Participação, representação, negociação e escuta."]],n:"Os pilares são interdependentes: bom salário não basta diante de insegurança ou exploração.",f:"Fonte: OIT, Agenda do Trabalho Decente"},
+{t:"li",h:"Trabalho decente é meta global: <em>ODS 8</em>",i:["Crescimento econômico sustentável e inclusivo","Emprego pleno e trabalho decente (8.5)","Reduzir a informalidade (8.3)","Eliminar trabalho infantil e trabalho forçado (8.7)","Proteger direitos trabalhistas e ambientes seguros (8.8)"],f:"Fonte: ONU, ODS 8, Agenda 2030"},
+{t:"gr",h:"A responsabilidade precisa enxergar além dos empregados diretos",c:[["Empregados próprios",""],["Terceirizados",""],["Temporários e migrantes",""],["Plataformas digitais",""],["Cadeias de fornecimento",""]],n:"Percurso do produto: matéria-prima → fornecedor → indústria → logística → consumidor. O impacto social não se limita ao RH."},
+{t:"bs",h:"A desigualdade também aparece no contracheque",big:"21,2%",bl:"diferença média de remuneração entre mulheres e homens (empresas com 100+ empregados)",b:[["Homens",100,"R$ 4.958,43"],["Mulheres",78.8,"R$ 3.908,76"]],n:"54.041 empresas, cerca de 19,4 milhões de vínculos. Médias agregadas: não isolam função, ocupação, experiência ou senioridade; indicam desigualdade, mas não explicam sozinhas suas causas.",f:"Fonte: MTE, 4º Relatório de Transparência Salarial, 2025"},
+{t:"li",h:"A desigualdade <em>começa antes</em> da remuneração",i:["Acesso a projetos estratégicos","Participação em decisões","Critérios de promoção e de avaliação","Acesso à capacitação","Presença em cargos de liderança"],n:"Entrada → Desenvolvimento → Promoção → Liderança → Decisão. Contratar diversidade é o começo; garantir que permaneçam e avancem é o compromisso."},
+{t:"li",h:"Flexibilidade não pode significar transferência de <em>todos os riscos</em>",i:["Instabilidade de renda","Proteção social ausente ou insuficiente","Dependência de plataformas","Baixo poder de negociação","Custos e riscos transferidos ao trabalhador"],n:"A pergunta é quem controla as condições e quem assume os riscos. Nem todo trabalho por plataforma é precário: importam as condições concretas."},
+{t:"li",h:"O <em>tempo</em> também é um indicador da qualidade do emprego",i:["Horas extras recorrentes","Descanso insuficiente","Escalas imprevisíveis","Metas incompatíveis com o tempo disponível","Disponibilidade permanente"],n:"Para a plateia: responder mensagens após o expediente é comprometimento ou sinal de problema na organização do trabalho?"},
+{t:"st",h:"Nenhuma meta de produtividade justifica colocar <em>uma vida em risco</em>",s:[["806.011","acidentes de trabalho registrados no Brasil em 2025"],["3.644","mortes registradas no mesmo ano"]],n:"Ambos os números foram recordes na série analisada. São números absolutos de ocorrências registradas (INSS e eSocial).",f:"Fonte: MTE, acidentes de trabalho 2016–2025, divulgado em abril de 2026"},
+{t:"gr",h:"O adoecimento também pode estar na <em>organização do trabalho</em>",c:[["Sobrecarga","Metas excessivas"],["Assédio","Violência no trabalho"],["Autonomia","Falta de controle sobre a tarefa"],["Papéis","Insegurança e falta de clareza"],["Demandas","Incompatíveis com a capacidade"]],n:"Desde 26 de maio de 2026, o capítulo 1.5 da NR-1 inclui expressamente os riscos psicossociais relacionados ao trabalho no gerenciamento de riscos ocupacionais.",f:"Fonte: MTE, NR-1"},
+{t:"gr",h:"Diversidade é presença. <em>Inclusão é participação real.</em>",c:[["Quem entra?","Acesso às oportunidades de trabalho."],["Quem permanece?","Acolhimento, acessibilidade, respeito e segurança."],["Quem avança?","Desenvolvimento, promoção e liderança."],["Quem decide?","Representatividade e influência."]]},
+{t:"qt",h:"Não existe trabalho decente sem <em>voz</em> para quem trabalha.",n:"Negociação coletiva, representação sindical, consulta e canais de denúncia. Um canal sem confiança, confidencialidade e proteção contra retaliação não é escuta efetiva. Quem vive o risco precisa participar da solução."},
+{t:"li",h:"Existem limites que <em>não podem ser negociados</em>",i:["Trabalho infantil","Trabalho forçado: imposto por ameaça, coerção ou restrição de liberdade","Trabalho análogo à escravidão: jornada exaustiva, condições degradantes, restrição de locomoção por dívida","Discriminação e violência"],n:"Direitos humanos não podem depender da rentabilidade da operação."},
+{t:"gr",a:1,h:"O risco trabalhista <em>não termina na porta da empresa</em>",c:[["Marca","Define prazo e preço"],["Fornecedor","Cumpre a entrega"],["Subcontratada","Recruta e aloja"],["Trabalhador","Assume o risco"]],n:"Prazo, preço, fiscalização e condições de trabalho. A OCDE reconhece que práticas de compra e prazos inviáveis podem gerar impactos negativos sobre trabalhadores de fornecedores.",f:"Fonte: OCDE, Due Diligence Guidance for Responsible Business Conduct"},
+{t:"st",h:"Caso real: BYD em Camaçari (BA)",s:[["471","trabalhadores chineses trazidos irregularmente, identificados em dez/2024"],["163","resgatados em condições análogas à escravidão"]],n:"Jun/2025: o MTE informou mais de 60 autos de infração contra as empresas envolvidas. Trata-se de constatações da fiscalização e autuações administrativas, sem afirmação de condenação judicial definitiva.",f:"Fonte: MTE, fiscalização divulgada em 3 de junho de 2025"},
+{t:"tb",h:"O contrato formal não revela, sozinho, <em>como o trabalho acontece</em>",hd:["No contrato","A investigar"],r:[["Prestação de serviços","Quem exerce o comando?"],["Fornecedor responsável","Quem controla os prazos?"],["Alojamento terceirizado","Quem verifica as condições?"],["Auditoria documental","O que os trabalhadores relatam?"]],n:"Em Camaçari, o MTE apontou elementos de subordinação estrutural e comando direto pela montadora, apesar dos contratos de prestação de serviços.",f:"Fonte: MTE"},
+{t:"bs",h:"A exploração do trabalho não se restringe a uma atividade",big:"593",bl:"pessoas resgatadas na Operação Resgate IV (2024, 15 estados e DF)",b:[["Agropecuária",72,"72%"],["Indústria",17,"17%"],["Comércio e serviços",11,"11%"]],n:"Não é risco exclusivo de atividades informais ou distantes das grandes organizações.",f:"Fonte: MTE, Operação Resgate IV, agosto de 2024"},
+{t:"gr",h:"ESG não é um selo. É como a empresa <em>administra seus impactos</em>",c:[["E · Ambiental","Como a atividade afeta o meio ambiente e como mudanças ambientais afetam a organização."],["S · Social","Como a organização impacta trabalhadores, consumidores e comunidades."],["G · Governança","Como decisões são tomadas, riscos controlados e resultados comunicados."]],n:"A dimensão social não é complemento: está ligada à maneira como o negócio funciona."},
+{t:"gr",h:"O trabalho conecta as <em>três dimensões</em> do ESG",c:[["E · Ambiente","Calor extremo, poluentes, eventos climáticos. Ex.: proteger quem trabalha sob temperaturas extremas."],["S · Pessoas","Remuneração, segurança, jornada, inclusão, saúde. Ex.: reduzir disparidades salariais e riscos ocupacionais."],["G · Decisões","Controles, canais de denúncia, fiscalização de fornecedores. Ex.: atribuir responsabilidades e acompanhar planos corretivos."]],n:"Um risco ambiental vira risco à saúde; uma falha de governança deixa violações continuarem."},
+{t:"gr",a:1,h:"Cumprir a lei é o ponto de partida, <em>não o fim</em> da responsabilidade",c:[["1 Conformidade","Cumprir legislação, normas e direitos."],["2 Prevenção","Identificar riscos antes das violações."],["3 Responsabilização","Definir quem previne, fiscaliza e corrige."],["4 Transformação","Alterar processos que geram impactos."]],n:"ESG não substitui obrigações legais: fortalece a capacidade de cumpri-las e prevenir danos."},
+{t:"gr",h:"Uma organização responsável <em>não espera a denúncia</em> para descobrir seus riscos",c:[["1 Identificar","Impactos reais e potenciais"],["2 Priorizar","Avaliar gravidade"],["3 Prevenir","E mitigar impactos"],["4 Acompanhar","Eficácia das medidas"],["5 Comunicar","Como os impactos são tratados"],["6 Reparar","Contribuir quando há danos"]],n:"Devida diligência em direitos humanos: ciclo contínuo, no centro o respeito aos direitos humanos.",f:"Base: Princípios Orientadores da ONU sobre Empresas e Direitos Humanos; Guia de Devida Diligência da OCDE"},
+{t:"tb",h:"O compromisso precisa aparecer nos <em>indicadores</em>",hd:["Dimensão","O que acompanhar"],r:[["Remuneração","Diferenças por gênero, raça e função"],["Segurança","Acidentes, afastamentos e doenças ocupacionais"],["Jornada","Horas extras e descumprimento de descansos"],["Diversidade","Contratação, permanência e promoção"],["Direitos","Denúncias, apuração e reparação"],["Fornecedores","Avaliações, violações e correções"]],n:"Treinamentos realizados medem atividade. Redução de acidentes e da exposição a riscos mede resultado."},
+{t:"gr",h:"Quando o ESG vira <em>apenas discurso</em>",c:[["Bem-estar sem mudança","Palestras, mas sobrecarga mantida"],["Diversidade sem progressão","Contratação diversa, liderança homogênea"],["Auditoria sem correção","Irregularidades sem plano efetivo"],["Canal sem confiança","Denúncias, mas medo de retaliação"]],n:"Exemplos hipotéticos de inconsistência, sem relação com empresas reais. Sustentabilidade se comprova pela coerência entre discurso, decisão e resultado."},
+{t:"gr",h:"Dinâmica: sua empresa precisa entregar. <em>Mas a que custo?</em>",c:[["24 h","Proteção imediata"],["30 dias","Investigação e correção"],["90 dias","Mudança estrutural"]],n:"Cenário hipotético: denúncia de jornadas excessivas, falta de segurança, pressão por metas e ausência de canais confiáveis em um fornecedor estratégico; entrega em 2 dias, com risco de prejuízo. Grupos: Diretoria · Trabalhadores · Governança e compliance. Cada um decide para 24 h, 30 e 90 dias. E se fossem empregados diretos?"},
+{t:"cv",h:"Uma empresa não é sustentável <em>apenas pelo que produz.</em>",sub:"Também precisa ser sustentável na maneira como produz.",q:"Que custo humano estamos deixando de enxergar quando avaliamos o sucesso de uma organização?",f:"OIT · ONU · IBGE · MTE · OCDE"}
+];
+const P=n=>n<=5?"Parte I · Contradição":n<=9?"Parte II · Conceito":n<=18?"Parte III · Realidade":n<=22?"Parte IV · Casos reais":n<=28?"Parte V · ESG":"Parte VI · Transformação";
+const K=(i)=>`<div class="k">${P(i+1)} <b>/ ${String(i+1).padStart(2,"0")}</b></div>`;
+const Nn=s=>s.n?`<div class="n">${s.n}</div>`:"",Ff=s=>s.f?`<div class="f">${s.f}</div>`:"";
+function R(s,i){const k=K(i);let b="";
+if(s.t=="cv")b=`${i?k:`<div class="k">Trabalho decente · ESG</div>`}<h1>${s.h}</h1><div class="sub">${s.sub}</div><div class="q">${s.q}</div>${i?"":`<div class="nm">${NM}</div>`}${Ff(s)}`;
+else if(s.t=="qt")b=`${k}<h1>${s.h}</h1>${Nn(s)}${Ff(s)}`;
+else if(s.t=="li")b=`${k}<h1>${s.h}</h1><ul>${s.i.map(x=>`<li>${x}</li>`).join("")}</ul>${Nn(s)}${Ff(s)}`;
+else if(s.t=="st")b=`${k}<h1>${s.h}</h1><div class="st">${s.s.map(x=>`<div><div class="big">${x[0]}</div><div class="sl2">${x[1]}</div></div>`).join("")}</div>${Nn(s)}${Ff(s)}`;
+else if(s.t=="bs")b=`${k}<h1>${s.h}</h1><div class="row"><div><div class="big">${s.big}</div><div class="sl2">${s.bl}</div></div><div style="flex:1;display:grid;gap:18px">${s.b.map((x,j)=>`<div class="bar${j?"":" h"}"><span>${x[0]}</span><i style="width:${x[1]}%"></i><span>${x[2]}</span></div>`).join("")}</div></div>${Nn(s)}${Ff(s)}`;
+else if(s.t=="tb")b=`${k}<h1>${s.h}</h1><table><tr>${s.hd.map(x=>`<th>${x}</th>`).join("")}</tr>${s.r.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>${Nn(s)}${Ff(s)}`;
+else{const n=s.c.length,col=s.a?n:n==4?4:3;b=`${k}<h1>${s.h}</h1><div class="g${s.a?" ar":""}" style="grid-template-columns:repeat(${col},1fr)">${s.c.map(x=>`<div class="c"><h3>${x[0]}</h3>${x[1]?`<p>${x[1]}</p>`:""}</div>`).join("")}</div>${Nn(s)}${Ff(s)}`}
+return `<section class="sl${s.t=="cv"?" cv":""}">${b}</section>`}
+const st=document.getElementById("st");st.insertAdjacentHTML("afterbegin",S.map(R).join(""));
+const sl=[...st.querySelectorAll(".sl")];let c=0;
+function go(n){c=Math.max(0,Math.min(sl.length-1,n));sl.forEach((e,i)=>e.classList.toggle("on",i==c));document.getElementById("ct").textContent=String(c+1).padStart(2,"0")+" / "+sl.length;document.getElementById("pb").style.width=((c+1)/sl.length*100)+"%";try{localStorage.setItem("sl",c)}catch(e){}}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener("resize",fit);fit();
+document.getElementById("pv").onclick=()=>go(c-1);document.getElementById("nx").onclick=()=>go(c+1);
+addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," "].includes(e.key))go(c+1);if(["ArrowLeft","PageUp"].includes(e.key))go(c-1)});
+let x0=0;addEventListener("touchstart",e=>x0=e.touches[0].clientX);addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(c+(d<0?1:-1))});
+go(0);
+</script></body></html>
